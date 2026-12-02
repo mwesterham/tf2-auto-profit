@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # The repo declares no .nvmrc/engines; the Dockerfile uses node:lts-alpine.
+          node-version: lts/*
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # No build or lint script exists today; these run if one is added.
+      - name: Build
+        run: npm run build --if-present
+
+      - name: Lint
+        run: npm run lint --if-present
+
+      - name: Syntax check
+        run: node --check server.js
+
+      - name: Test
+        # pre-existing: placeholder test script exits 1; follow-up: add real tests
+        continue-on-error: true
+        run: npm test
