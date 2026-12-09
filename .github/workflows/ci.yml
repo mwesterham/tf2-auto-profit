@@ -32,7 +32,5 @@ jobs:
       - name: Syntax check
         run: node --check server.js
 
-      - name: Test
-        # pre-existing: placeholder test script exits 1; follow-up: add real tests
-        continue-on-error: true
-        run: npm test
+      # follow-up: add real tests, then add a `npm test` step here. The only
+      # test script is a placeholder that always exits 1, so it is left out.
