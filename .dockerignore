@@ -1,0 +1,12 @@
+# Keep local secrets and dev clutter out of the (public) image.
+# server.js reads BPTF_API_KEY/TOKEN etc. from env vars; config.json and .env* are local-only.
+.env
+.env.*
+config.json
+sslcert
+.git
+.github
+node_modules
+compose.yaml
+Dockerfile
+.dockerignore
