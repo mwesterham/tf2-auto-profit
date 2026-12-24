@@ -97,13 +97,11 @@ Navigate to http://localhost:3000 to view your trade website!
 
 ## Running the Website with Docker Helpful commands
 
-`docker build -t mwesterham/generic:tf2-auto-profit .`
+`docker build -t mwesterham/tf2-auto-profit .`
 
-`docker login --username mwesterham`
+Images are built and pushed by CI on merges to `main` and `v*.*.*` tags (`.github/workflows/docker-publish.yml`; needs repo secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`).
 
-`docker push mwesterham/generic:tf2-auto-profit`
-
-`docker run -dp 127.0.0.1:3000:3000 mwesterham/generic:tf2-auto-profit`
+`docker run -dp 127.0.0.1:3000:3000 mwesterham/tf2-auto-profit`
 
 `docker rm -f <CONTAINER_ID>`
 
