@@ -17,8 +17,16 @@ jobs:
       - run: npm run lint --if-present
       - run: node --check server.js
       # follow-up: add `npm test` once real tests exist (the script is a placeholder that exits 1)
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 'lts/*', cache: npm }
+      - run: npm ci
+      - run: npm run test:smoke
   publish:
-    needs: test
+    needs: [test, smoke]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

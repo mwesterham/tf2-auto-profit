@@ -4,7 +4,8 @@
   "description": "Website to help with my TF2 trading",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:smoke": "node scripts/smoke.js"
   },
   "repository": {
     "type": "git",
