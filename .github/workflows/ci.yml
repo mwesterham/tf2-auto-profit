@@ -32,5 +32,8 @@ jobs:
       - name: Syntax check
         run: node --check server.js
 
+      - name: Smoke test
+        run: npm run test:smoke
+
       # follow-up: add real tests, then add a `npm test` step here. The only
       # test script is a placeholder that always exits 1, so it is left out.
